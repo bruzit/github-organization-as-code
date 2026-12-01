@@ -21,6 +21,7 @@ jobs:
           path: test.yaml
           owner: ${{ vars.GH_TF_OWNER }}
           app-id: ${{ vars.GH_TF_APP_ID }}
+          app-client-id: ${{ vars.GH_TF_APP_CLIENT_ID }}
           app-installation-id: ${{ vars.GH_TF_APP_INSTALLATION_ID }}
           app-pem-file: ${{ secrets.GH_TF_APP_PEM_FILE }}
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}

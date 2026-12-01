@@ -9,11 +9,13 @@ organization:
         - ~DEFAULT_BRANCH
       variables:
         GH_SEM_REL_APP_ID: "3144447"
+        GH_SEM_REL_APP_CLIENT_ID: "Iv23ctxCTAnAZtmes2Gv"
       secrets:
         - GH_SEM_REL_APP_PEM_FILE
     autofix:
       variables:
         GH_AUTOFIX_APP_ID: "5543444"
+        GH_AUTOFIX_APP_CLIENT_ID: "Iv23lirYh0PXNjka6vzL"
       secrets:
         - GH_AUTOFIX_APP_PEM_FILE
   rulesets:
@@ -50,6 +52,7 @@ repositories:
           - ~DEFAULT_BRANCH
         variables:
           GH_RENOVATE_APP_ID: "5859731"
+          GH_RENOVATE_APP_CLIENT_ID: "Iv23linkusGxMg9Cys7P"
         secrets:
           - GH_RENOVATE_APP_PEM_FILE
   - name: template
