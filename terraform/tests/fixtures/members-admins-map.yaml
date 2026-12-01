@@ -2,6 +2,6 @@
 organization:
   members:
     admins:
-      bruzina: admin
+      alice: admin
 repositories:
   - name: foo

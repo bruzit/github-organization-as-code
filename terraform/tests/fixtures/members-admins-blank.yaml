@@ -2,7 +2,7 @@
 organization:
   members:
     admins:
-      - bruzina
+      - alice
       - " "
 repositories:
   - name: foo

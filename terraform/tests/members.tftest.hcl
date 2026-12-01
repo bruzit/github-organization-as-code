@@ -19,8 +19,8 @@ run "members" {
   }
 
   assert {
-    condition     = keys(github_membership.admin) == ["bruzina", "octocat"] && alltrue([for m in github_membership.admin : m.role == "admin"])
-    error_message = "Expected admins bruzina and octocat."
+    condition     = keys(github_membership.admin) == ["alice", "bob"] && alltrue([for m in github_membership.admin : m.role == "admin"])
+    error_message = "Expected admins alice and bob."
   }
 }
 
