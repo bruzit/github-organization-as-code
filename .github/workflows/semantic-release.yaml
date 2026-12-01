@@ -19,5 +19,5 @@ jobs:
       - name: Semantic Release
         uses: bruzit/github-actions-and-workflows/semantic-release@v0
         with:
-          app-id: ${{ vars.GH_SEM_REL_APP_ID }}
+          client-id: ${{ vars.GH_SEM_REL_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.GH_SEM_REL_APP_PEM_FILE }}

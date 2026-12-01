@@ -111,6 +111,7 @@ jobs:
           path: config.yaml
           owner: ${{ vars.GH_TF_OWNER }}
           app-id: ${{ vars.GH_TF_APP_ID }}
+          app-client-id: ${{ vars.GH_TF_APP_CLIENT_ID }}
           app-installation-id: ${{ vars.GH_TF_APP_INSTALLATION_ID }}
           app-pem-file: ${{ secrets.GH_TF_APP_PEM_FILE }}
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -129,6 +130,7 @@ CI credentials live in GitHub environment variables and secrets, not repository 
 |-----------------------------|----------|-------------------------------------|
 | `GH_TF_OWNER`               | variable | `GITHUB_OWNER`                      |
 | `GH_TF_APP_ID`              | variable | `GITHUB_APP_ID`                     |
+| `GH_TF_APP_CLIENT_ID`       | variable | none                                |
 | `GH_TF_APP_INSTALLATION_ID` | variable | `GITHUB_APP_INSTALLATION_ID`        |
 | `AWS_TF_BUCKET`             | variable | `AWS_BUCKET`                        |
 | `AWS_ENDPOINT_URL_S3`       | variable | `AWS_ENDPOINT_URL_S3`               |
