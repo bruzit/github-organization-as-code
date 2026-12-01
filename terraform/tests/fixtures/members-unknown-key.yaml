@@ -2,8 +2,8 @@
 organization:
   members:
     admins:
-      - bruzina
+      - alice
     owners:
-      - octocat
+      - bob
 repositories:
   - name: foo

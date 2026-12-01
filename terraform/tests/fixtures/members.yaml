@@ -2,8 +2,8 @@
 organization:
   members:
     admins:
-      - bruzina
-      - octocat
+      - alice
+      - bob
 repositories:
   - name: foo
     visibility: public
