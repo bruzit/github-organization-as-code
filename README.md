@@ -304,14 +304,14 @@ Run the tests: `terraform -chdir=terraform init -backend=false && terraform -chd
 
 ## Integration and Deployment
 
-| Workflow                                                            | Trigger                          | Purpose                                                                                                                     |
-|---------------------------------------------------------------------|----------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| [MegaLinter](.github/workflows/megalinter.yaml)                     | Pull request                     | Lint changed files; required check `Required (MegaLinter)`                                                                  |
-| [MegaLinter Scheduled](.github/workflows/megalinter-scheduled.yaml) | Weekly, Monday 06:29 UTC; manual | Lint the whole codebase                                                                                                     |
-| [Terraform Test](.github/workflows/terraform-test.yaml)             | Pull request; push to `main`     | Formatting check and tests, Terraform 1.15 and 1.16; required check `Required (Terraform Test)`                             |
-| [Terraform Plan](.github/workflows/terraform-plan.yaml)             | Pull request                     | Plan [`test.yaml`](test.yaml) against the test organization, `plan` environment; required check `Required (Terraform Plan)` |
-| [Terraform Apply (test)](.github/workflows/test.yaml)               | Push to `main`                   | Apply `test.yaml` to the test organization, `test` environment                                                              |
-| [Semantic Release](.github/workflows/semantic-release.yaml)         | Push to `main`                   | Version, changelog and GitHub release via the shared semantic-release action                                                |
+| Workflow                                                            | Trigger                          | Purpose                                                                                                                          |
+|---------------------------------------------------------------------|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| [MegaLinter](.github/workflows/megalinter.yaml)                     | Pull request                     | Lint changed files; required check `Required (MegaLinter)`                                                                       |
+| [MegaLinter Scheduled](.github/workflows/megalinter-scheduled.yaml) | Weekly, Monday 06:29 UTC; manual | Lint the whole codebase                                                                                                          |
+| [Terraform Test](.github/workflows/terraform-test.yaml)             | Pull request; push to `main`     | Formatting check and tests, Terraform 1.15 and 1.16; required check `Required (Terraform Test)`                                  |
+| [Terraform Plan](.github/workflows/terraform-plan.yaml)             | Pull request                     | Plan [`test.yaml`](test.yaml) against the test organization, `test-plan` environment; required check `Required (Terraform Plan)` |
+| [Terraform Apply (test)](.github/workflows/test.yaml)               | Push to `main`                   | Apply `test.yaml` to the test organization, `test` environment                                                                   |
+| [Semantic Release](.github/workflows/semantic-release.yaml)         | Push to `main`                   | Version, changelog and GitHub release via the shared semantic-release action                                                     |
 
 ## Contributing
 

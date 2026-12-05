@@ -6,7 +6,7 @@ on:
 jobs:
   terraform:
     name: Terraform Plan
-    environment: plan
+    environment: test-plan
     runs-on: ubuntu-slim
     permissions:
       contents: read
