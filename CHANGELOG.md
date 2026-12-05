@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.33.0](https://github.com/bruzit/github-organization-as-code/compare/v0.32.0...v0.33.0) (2026-12-05)
+
+### Features
+
+* skip rulesets for private repositories ([c0871f5](https://github.com/bruzit/github-organization-as-code/commit/c0871f514211a7e303e527673221821be4a2703f))
+
 ## [0.32.0](https://github.com/bruzit/github-organization-as-code/compare/v0.31.1...v0.32.0) (2026-11-26)
 
 ### Features
