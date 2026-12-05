@@ -38,6 +38,11 @@ run "rulesets" {
     condition     = keys(module.repository["repository-only"].rulesets) == ["default-branch", "extra", "other"] && [for a in module.repository["repository-only"].rulesets["extra"].bypass_actors : a.actor_id] == [42]
     error_message = "Expected repository-only extra next to the organization rulesets."
   }
+
+  assert {
+    condition     = length(module.repository["private"].rulesets) == 0
+    error_message = "Expected no rulesets on a private repository."
+  }
 }
 
 run "no_rulesets" {

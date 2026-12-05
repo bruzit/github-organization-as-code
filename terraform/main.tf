@@ -20,9 +20,10 @@ locals {
         for name, environment in merge(local.organization_environments, try({ for name, environment in repository.environments : name => environment }, {})) :
         name => environment if environment != null
       }
+      # GitHub Free: rulesets are unavailable on private repositories.
       rulesets = {
         for name, ruleset in merge(local.organization_rulesets, try({ for name, ruleset in repository.rulesets : name => ruleset }, {})) :
-        name => ruleset if ruleset != null
+        name => ruleset if ruleset != null && try(repository.visibility, null) != "private"
       }
     })
   }, {})

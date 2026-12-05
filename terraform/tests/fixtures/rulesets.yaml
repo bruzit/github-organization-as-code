@@ -24,3 +24,7 @@ repositories:
       extra:
         bypass_apps:
           - 42
+  - name: private
+    visibility: private
+    required_checks:
+      - Required (MegaLinter)
