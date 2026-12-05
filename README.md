@@ -66,7 +66,7 @@ Create a GitHub App and install it:
     - Install App
       - _your organization_: **Install**
 
-For the `plan` environment, create a second App with the same permissions, read-only.
+For the `prod-plan` environment, create a second App with the same permissions, read-only.
 
 ### Configuration File
 
@@ -98,7 +98,7 @@ concurrency:
 jobs:
   terraform:
     name: Terraform
-    environment: production
+    environment: prod
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -138,8 +138,8 @@ CI credentials live in GitHub environment variables and secrets, not repository 
 | `AWS_ACCESS_KEY_ID`         | secret   | `AWS_ACCESS_KEY_ID`                 |
 | `AWS_SECRET_ACCESS_KEY`     | secret   | `AWS_SECRET_ACCESS_KEY`             |
 
-- Apply environment, e.g. `production` (`test` against `bruzit-test` in this repository): read-write App and S3 key, `deployment_branches` limited to `~DEFAULT_BRANCH`, so only the default branch can apply.
-- `plan` environment: a separate read-only App and a read-only S3 key, no branch limit, so pull request branches can plan.
+- Apply environment, e.g. `prod` (`test` against `bruzit-test` in this repository): read-write App and S3 key, `deployment_branches` limited to `~DEFAULT_BRANCH`, so only the default branch can apply.
+- `prod-plan` environment: a separate read-only App and a read-only S3 key, no branch limit, so pull request branches can plan.
 
 Declare the environments in the configuration file like any other, see [Environments](#environments), and set the secret values by hand.
 
@@ -189,7 +189,7 @@ repositories:
     # Environments
     environments: # OPTIONAL, DEFAULT none
       release: ~ # opts out of the organization environment
-      production:
+      prod:
         deployment_branches: # OPTIONAL, DEFAULT every branch
           - ~DEFAULT_BRANCH
           - release/*
