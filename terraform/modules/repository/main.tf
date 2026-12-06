@@ -81,6 +81,7 @@ module "environment" {
   repository     = github_repository.this.name
   default_branch = data.github_repository.this[0].default_branch
   environment    = merge(each.value, { name = each.key })
+  private        = var.repository.visibility == "private"
 }
 
 resource "github_repository_ruleset" "this" {

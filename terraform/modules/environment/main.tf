@@ -1,5 +1,5 @@
 data "github_user" "this" {
-  for_each = toset(var.environment.reviewers)
+  for_each = toset(var.private ? [] : var.environment.reviewers)
 
   username = each.value
 }
@@ -11,7 +11,7 @@ resource "github_repository_environment" "this" {
   prevent_self_review = false
 
   dynamic "reviewers" {
-    for_each = length(var.environment.reviewers) > 0 ? [true] : []
+    for_each = !var.private && length(var.environment.reviewers) > 0 ? [true] : []
 
     content {
       users = [for u in var.environment.reviewers : tonumber(data.github_user.this[u].id)]
@@ -19,7 +19,7 @@ resource "github_repository_environment" "this" {
   }
 
   dynamic "deployment_branch_policy" {
-    for_each = var.environment.deployment_branches == null ? [] : [true]
+    for_each = var.private || var.environment.deployment_branches == null ? [] : [true]
 
     content {
       protected_branches     = false
@@ -29,7 +29,7 @@ resource "github_repository_environment" "this" {
 }
 
 resource "github_repository_environment_deployment_policy" "this" {
-  for_each = toset(var.environment.deployment_branches == null ? [] : var.environment.deployment_branches)
+  for_each = toset(var.private || var.environment.deployment_branches == null ? [] : var.environment.deployment_branches)
 
   repository     = var.repository
   environment    = github_repository_environment.this.environment
@@ -37,7 +37,7 @@ resource "github_repository_environment_deployment_policy" "this" {
 }
 
 resource "github_actions_environment_variable" "this" {
-  for_each = var.environment.variables
+  for_each = var.private ? {} : var.environment.variables
 
   repository    = var.repository
   environment   = github_repository_environment.this.environment
@@ -46,10 +46,30 @@ resource "github_actions_environment_variable" "this" {
 }
 
 resource "github_actions_environment_secret" "this" {
-  for_each = toset(var.environment.secrets)
+  for_each = toset(var.private ? [] : var.environment.secrets)
 
   repository  = var.repository
   environment = github_repository_environment.this.environment
+  secret_name = each.value
+  value       = "set-by-hand"
+
+  lifecycle {
+    ignore_changes = [value]
+  }
+}
+
+resource "github_actions_variable" "this" {
+  for_each = var.private ? var.environment.variables : {}
+
+  repository    = var.repository
+  variable_name = each.key
+  value         = each.value
+}
+
+resource "github_actions_secret" "this" {
+  for_each = toset(var.private ? var.environment.secrets : [])
+
+  repository  = var.repository
   secret_name = each.value
   value       = "set-by-hand"
 

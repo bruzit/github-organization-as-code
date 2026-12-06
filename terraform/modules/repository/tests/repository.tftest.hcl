@@ -871,3 +871,52 @@ run "ruleset_required_checks_duplicate" {
 
   expect_failures = [var.repository]
 }
+
+run "environments_private_variable_collision" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "private"
+      environments = {
+        release = { variables = { APP_ID = "1" } }
+        staging = { variables = { app_id = "2" } }
+      }
+    }
+  }
+
+  expect_failures = [var.repository]
+}
+
+run "environments_private_secret_collision" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "private"
+      environments = {
+        release = { secrets = ["APP_PEM_FILE"] }
+        staging = { secrets = ["APP_PEM_FILE"] }
+      }
+    }
+  }
+
+  expect_failures = [var.repository]
+}
+
+run "environments_public_shared_names" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "public"
+      environments = {
+        release = { variables = { APP_ID = "1" }, secrets = ["APP_PEM_FILE"] }
+        staging = { variables = { APP_ID = "2" }, secrets = ["APP_PEM_FILE"] }
+      }
+    }
+  }
+}
