@@ -200,6 +200,11 @@ run "variables_secrets" {
   }
 
   assert {
+    condition     = length(github_actions_variable.this) == 0 && length(github_actions_secret.this) == 0
+    error_message = "Public repository must have no repository variables or secrets."
+  }
+
+  assert {
     condition     = nonsensitive(github_actions_environment_secret.this["APP_PEM_FILE"].value) == "set-by-hand" && github_actions_environment_secret.this["APP_PEM_FILE"].value_encrypted == null && github_actions_environment_secret.this["APP_PEM_FILE"].plaintext_value == null
     error_message = "Secrets must be created with the set-by-hand placeholder only."
   }
@@ -285,4 +290,44 @@ run "secrets_duplicate_case" {
   }
 
   expect_failures = [var.environment]
+}
+
+run "private" {
+  command = apply
+
+  variables {
+    private = true
+    environment = {
+      name                = "release"
+      deployment_branches = ["main"]
+      reviewers           = ["octocat"]
+      variables           = { APP_ID = "3144447" }
+      secrets             = ["APP_PEM_FILE"]
+    }
+  }
+
+  assert {
+    condition     = github_repository_environment.this.environment == "release" && length(github_repository_environment.this.deployment_branch_policy) == 0 && length(github_repository_environment.this.reviewers) == 0 && length(data.github_user.this) == 0
+    error_message = "Private repository environment must have no deployment branch policy or reviewers."
+  }
+
+  assert {
+    condition     = length(github_repository_environment_deployment_policy.this) == 0
+    error_message = "Unexpected deployment policies."
+  }
+
+  assert {
+    condition     = length(github_actions_environment_variable.this) == 0 && length(github_actions_environment_secret.this) == 0
+    error_message = "Private repository must have no environment variables or secrets."
+  }
+
+  assert {
+    condition     = { for k, v in github_actions_variable.this : k => [v.repository, v.variable_name, v.value] } == { APP_ID = ["foo", "APP_ID", "3144447"] }
+    error_message = "Unexpected repository variables."
+  }
+
+  assert {
+    condition     = keys(github_actions_secret.this) == ["APP_PEM_FILE"] && github_actions_secret.this["APP_PEM_FILE"].repository == "foo" && nonsensitive(github_actions_secret.this["APP_PEM_FILE"].value) == "set-by-hand" && github_actions_secret.this["APP_PEM_FILE"].value_encrypted == null && github_actions_secret.this["APP_PEM_FILE"].plaintext_value == null
+    error_message = "Unexpected repository secrets."
+  }
 }

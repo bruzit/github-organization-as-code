@@ -70,6 +70,29 @@ run "environments" {
   }
 }
 
+run "private" {
+  command = apply
+
+  variables {
+    config = "tests/fixtures/environments.yaml"
+  }
+
+  assert {
+    condition     = keys(module.repository["private"].environments) == ["release", "staging"] && length(module.repository["private"].environments["release"].deployment_policies) == 0 && length(module.repository["private"].environments["release"].environment.deployment_branch_policy) == 0
+    error_message = "Private repository environments must have no deployment branch policy."
+  }
+
+  assert {
+    condition     = module.repository["private"].environments["release"].repository_variables["APP_ID"].value == "3144447" && keys(module.repository["private"].environments["release"].repository_secrets) == ["APP_PEM_FILE"] && length(module.repository["private"].environments["release"].variables) == 0 && length(module.repository["private"].environments["release"].secrets) == 0
+    error_message = "Private repository must get organization release variables and secrets at repository level."
+  }
+
+  assert {
+    condition     = length(module.repository["inherit"].environments["release"].repository_variables) == 0 && length(module.repository["inherit"].environments["release"].repository_secrets) == 0
+    error_message = "Public repository must keep environment variables and secrets."
+  }
+}
+
 run "no_environments" {
   command = plan
 

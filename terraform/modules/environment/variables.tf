@@ -8,6 +8,12 @@ variable "default_branch" {
   description = "Repository default branch, substituted for ~DEFAULT_BRANCH in deployment_branches"
 }
 
+variable "private" {
+  type        = bool
+  default     = false
+  description = "Repository is private: on GitHub Free, protection rules are dropped and variables and secrets become repository-level"
+}
+
 variable "environment" {
   type = object({
     name                = string

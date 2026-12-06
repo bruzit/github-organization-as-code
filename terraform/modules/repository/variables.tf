@@ -45,6 +45,10 @@ variable "repository" {
     error_message = "Repository ${try(coalesce(var.repository.name), "")}: homepage_url \"${try(coalesce(var.repository.homepage_url), "")}\" must start with http:// or https://."
   }
   validation {
+    condition     = try(var.repository.visibility != "private" || alltrue([for names in [flatten([for e in values(var.repository.environments) : keys(e.variables)]), flatten([for e in values(var.repository.environments) : e.secrets])] : length(distinct([for n in names : upper(n)])) == length(names)]), false)
+    error_message = "Repository ${try(coalesce(var.repository.name), "")}: private repository environments become repository-level variables and secrets, so their names must be unique across environments (case-insensitive)."
+  }
+  validation {
     condition     = try(contains(["public", "private"], var.repository.visibility), false)
     error_message = "Repository ${try(coalesce(var.repository.name), "")}: visibility \"${try(coalesce(var.repository.visibility), "")}\" must be public or private."
   }
