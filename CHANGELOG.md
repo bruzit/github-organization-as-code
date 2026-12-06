@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.34.0](https://github.com/bruzit/github-organization-as-code/compare/v0.33.0...v0.34.0) (2026-12-06)
+
+### Features
+
+* support environments on private repositories ([cc08503](https://github.com/bruzit/github-organization-as-code/commit/cc08503a0dcd2d301ad6a7f4e89a6064d84dcc7b))
+
 ## [0.33.0](https://github.com/bruzit/github-organization-as-code/compare/v0.32.0...v0.33.0) (2026-12-05)
 
 ### Features
