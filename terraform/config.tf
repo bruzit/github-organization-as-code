@@ -3,12 +3,10 @@ terraform {
 
   required_providers {
     github = {
-      source  = "integrations/github"
-      version = "~> 6.0"
+      source = "integrations/github"
     }
     restapi = {
-      source  = "Mastercard/restapi"
-      version = "~> 3.0"
+      source = "Mastercard/restapi"
     }
   }
 
