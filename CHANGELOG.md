@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.34.1](https://github.com/bruzit/github-organization-as-code/compare/v0.34.0...v0.34.1) (2026-12-16)
+
+### Bug Fixes
+
+* drop github and restapi provider version constraints ([8f02849](https://github.com/bruzit/github-organization-as-code/commit/8f028499ae6e58dafd65ec9b5904d3fc8d573832))
+
 ## [0.34.0](https://github.com/bruzit/github-organization-as-code/compare/v0.33.0...v0.34.0) (2026-12-06)
 
 ### Features
