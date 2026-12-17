@@ -203,11 +203,11 @@ repositories:
 
 ### Members
 
-`organization.members.admins` lists the organization owners. Only owners are managed: other members, teams and outside collaborators stay unmanaged. A listed user who isn't a member yet gets an invitation and stays pending until they accept. Every owner has `prevent_destroy`, so removing one from the list fails the plan; to demote or remove an owner, do it explicitly (`removed` block or `terraform state rm`).
+`organization.members.admins` lists the organization owners. Only owners are managed: other members, teams and outside collaborators stay unmanaged. So does the default repository permission: the GitHub provider's only resource for it, `github_organization_settings`, also sets unrelated member and security settings, to provider defaults when left out. A listed user who isn't a member yet gets an invitation and stays pending until they accept. Every owner has `prevent_destroy`, so removing one from the list fails the plan; to demote or remove an owner, do it explicitly (`removed` block or `terraform state rm`).
 
 Members need the App's organization Members permission, see [GitHub App](#github-app).
 
-Require two-factor authentication by hand in _Organization_ / Settings / Authentication security (neither the API nor the Terraform provider can set it); plans warn while it is not required.
+Require two-factor authentication by hand in _Organization_ / Settings / Authentication security (neither the API nor the Terraform provider can set it; provider request: [terraform-provider-github#3388](https://github.com/integrations/terraform-provider-github/issues/3388)); plans warn while it is not required.
 
 ### Templates
 
