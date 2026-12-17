@@ -10,6 +10,8 @@
 
 GitOps workflow turning a declarative YAML organization definition into GitHub resources with Terraform, authenticated by a GitHub App.
 
+Maturity: `v0`, best-effort support.
+
 ## Features
 
 - Declarative YAML definition of organization owners and repositories: metadata, template, environments with variables and secret placeholders, rulesets; organization-wide environments and rulesets with per-repository overrides.
