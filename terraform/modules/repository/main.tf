@@ -8,9 +8,11 @@ resource "github_repository" "this" {
 
   # Properties
   archive_on_destroy          = true
+  allow_auto_merge            = true
   allow_merge_commit          = false
   allow_rebase_merge          = true
   allow_squash_merge          = true
+  allow_update_branch         = true
   squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
   squash_merge_commit_message = "COMMIT_MESSAGES"
   delete_branch_on_merge      = true

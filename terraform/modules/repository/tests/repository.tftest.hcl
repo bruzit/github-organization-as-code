@@ -47,6 +47,11 @@ run "minimal" {
   }
 
   assert {
+    condition     = github_repository.this.allow_auto_merge && github_repository.this.allow_update_branch
+    error_message = "Repository must allow auto-merge and branch updates."
+  }
+
+  assert {
     condition     = github_repository.this.has_issues
     error_message = "Repository must enable issues."
   }
