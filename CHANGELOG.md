@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.35.0](https://github.com/bruzit/github-organization-as-code/compare/v0.34.1...v0.35.0) (2026-12-18)
+
+### Features
+
+* **repository:** allow update branch and auto-merge ([9533aff](https://github.com/bruzit/github-organization-as-code/commit/9533aff7e33ea0ab35c7cace2e5f8424acb98265))
+
 ## [0.34.1](https://github.com/bruzit/github-organization-as-code/compare/v0.34.0...v0.34.1) (2026-12-16)
 
 ### Bug Fixes
