@@ -12,6 +12,43 @@ GitOps workflow turning a declarative YAML organization definition into GitHub r
 
 Maturity: `v0`, best-effort support.
 
+## Contents
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation and Setup](#installation-and-setup)
+  - [Terraform State Backend](#terraform-state-backend)
+  - [GitHub App](#github-app)
+  - [Configuration File](#configuration-file)
+  - [Use Terraform Action](#use-terraform-action)
+- [Usage](#usage)
+  - [GitHub Organization Configuration YAML](#github-organization-configuration-yaml)
+  - [Members](#members)
+  - [Templates](#templates)
+  - [Environments](#environments)
+  - [Rulesets](#rulesets)
+  - [Removal Safety](#removal-safety)
+  - [Branch Cleanup](#branch-cleanup)
+  - [Merge Methods](#merge-methods)
+  - [Issues](#issues)
+  - [Secret Scanning](#secret-scanning)
+  - [Private Vulnerability Reporting](#private-vulnerability-reporting)
+  - [Dependabot Alerts](#dependabot-alerts)
+  - [Local Usage](#local-usage)
+- [Support](#support)
+- [Development](#development)
+- [Testing](#testing)
+- [Integration and Deployment](#integration-and-deployment)
+- [Contributing](#contributing)
+- [License and Copyright](#license-and-copyright)
+- [References](#references)
+- [Stats](#stats)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Features
 
 - Declarative YAML definition of organization owners and repositories: metadata, template, environments with variables and secret placeholders, rulesets; organization-wide environments and rulesets with per-repository overrides.
