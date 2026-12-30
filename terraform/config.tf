@@ -6,7 +6,8 @@ terraform {
       source = "integrations/github"
     }
     restapi = {
-      source = "Mastercard/restapi"
+      source  = "Mastercard/restapi"
+      version = "~> 3.0"
     }
   }
 
