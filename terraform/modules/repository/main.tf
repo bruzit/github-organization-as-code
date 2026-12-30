@@ -13,8 +13,8 @@ resource "github_repository" "this" {
   allow_rebase_merge          = true
   allow_squash_merge          = true
   allow_update_branch         = true
-  squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
-  squash_merge_commit_message = "COMMIT_MESSAGES"
+  squash_merge_commit_title   = "PR_TITLE"
+  squash_merge_commit_message = "BLANK"
   delete_branch_on_merge      = true
   has_issues                  = true
   is_template                 = var.repository.is_template
