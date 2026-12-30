@@ -72,7 +72,7 @@ Maturity: `v0`, best-effort support.
 
 ### Terraform State Backend
 
-The S3 backend ([`terraform/config.tf`](terraform/config.tf)) works with any S3-compatible storage; BruzIT uses Cloudflare R2 with the bucket `bruzit-terraform-github`. The action passes the bucket at init (`-backend-config="bucket=..."` from `aws-bucket`) and the endpoint as `AWS_ENDPOINT_URL_S3` (from `aws-endpoint-url-s3`, e.g. `https://ACCOUNT_ID.r2.cloudflarestorage.com`). `skip_credentials_validation` and `skip_requesting_account_id` skip the AWS STS and IAM calls non-AWS storage does not serve; `use_lockfile` locks the state with a lock object in the bucket, which needs conditional writes.
+The S3 backend ([`terraform/config.tf`](terraform/config.tf)) works with any S3-compatible storage; BruzIT uses Cloudflare R2 with one bucket per tier, `bruzit-terraform-github-<tier>`. The action passes the bucket at init (`-backend-config="bucket=..."` from `aws-bucket`) and the endpoint as `AWS_ENDPOINT_URL_S3` (from `aws-endpoint-url-s3`, e.g. `https://ACCOUNT_ID.r2.cloudflarestorage.com`). `skip_credentials_validation` and `skip_requesting_account_id` skip the AWS STS and IAM calls non-AWS storage does not serve; `use_lockfile` locks the state with a lock object in the bucket, which needs conditional writes.
 
 Each organization has its own Terraform workspace (`TF_WORKSPACE` set to `owner`), so several organizations share one bucket with separate states.
 
@@ -222,8 +222,8 @@ repositories:
     visibility: private # REQUIRED; public or private
     # Contents
     template: # OPTIONAL, DEFAULT none
-      owner: bruzit
-      repository: template
+      owner: example-org
+      repository: example-repo
       include_all_branches: true # OPTIONAL, DEFAULT false
     # Environments
     environments: # OPTIONAL, DEFAULT none
@@ -270,6 +270,8 @@ Variable and secret names: A-Z, a-z, 0-9, `_`, not starting with a digit or `GIT
 
 Environments need the App's repository Administration permission, variables and secrets its Environments, Variables and Secrets permissions, see [GitHub App](#github-app).
 
+Private repositories differ: `deployment_branches` and `reviewers` are ignored, and `variables` and `secrets` become repository variables and secrets, which every job of the repository sees.
+
 ### Rulesets
 
 `organization.rulesets` is added to every repository's `rulesets`, with the same replace, `~` opt-out and repository-only semantics as [environments](#environments).
@@ -308,7 +310,7 @@ Public repositories get secret scanning and push protection, so GitHub alerts on
 
 ### Private Vulnerability Reporting
 
-Public repositories get private vulnerability reporting, so anyone can report a vulnerability privately as a draft security advisory. The github provider doesn't support it, so [Mastercard/restapi](https://registry.terraform.io/providers/Mastercard/restapi/latest) calls the REST API with an App installation token that [`action.yaml`](action.yaml) creates; locally, set `TF_VAR_github_token`.
+Public repositories get private vulnerability reporting, so anyone can report a vulnerability privately as a draft security advisory. The github provider doesn't support it, so the Mastercard/restapi provider ([Mastercard/restapi Terraform provider documentation](https://registry.terraform.io/providers/Mastercard/restapi/latest)) calls the REST API with an App installation token that [`action.yaml`](action.yaml) creates; locally, set `TF_VAR_github_token`.
 
 ### Dependabot Alerts
 
@@ -343,14 +345,14 @@ Run the tests: `terraform -chdir=terraform init -backend=false && terraform -chd
 
 ## Integration and Deployment
 
-| Workflow                                                            | Trigger                          | Purpose                                                                                                                          |
-|---------------------------------------------------------------------|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| [MegaLinter](.github/workflows/megalinter.yaml)                     | Pull request                     | Lint changed files; required check `Required (MegaLinter)`                                                                       |
-| [MegaLinter Scheduled](.github/workflows/megalinter-scheduled.yaml) | Weekly, Monday 06:29 UTC; manual | Lint the whole codebase                                                                                                          |
-| [Terraform Test](.github/workflows/terraform-test.yaml)             | Pull request; push to `main`     | Formatting check and tests, Terraform 1.15 and 1.16; required check `Required (Terraform Test)`                                  |
-| [Terraform Plan](.github/workflows/terraform-plan.yaml)             | Pull request                     | Plan [`test.yaml`](test.yaml) against the test organization, `test-plan` environment; required check `Required (Terraform Plan)` |
-| [Terraform Apply (test)](.github/workflows/test.yaml)               | Push to `main`                   | Apply `test.yaml` to the test organization, `test` environment                                                                   |
-| [Semantic Release](.github/workflows/semantic-release.yaml)         | Push to `main`                   | Version, changelog and GitHub release via the shared semantic-release action                                                     |
+| Workflow                                                            | Trigger                                                        | Purpose                                                                                                                          |
+|---------------------------------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| [MegaLinter](.github/workflows/megalinter.yaml)                     | Pull request                                                   | Lint changed files; required check `Required (MegaLinter)`                                                                       |
+| [MegaLinter Scheduled](.github/workflows/megalinter-scheduled.yaml) | Weekly, Monday 06:29 UTC; manual                               | Lint the whole codebase                                                                                                          |
+| [Terraform Test](.github/workflows/terraform-test.yaml)             | Pull request; push to `main`; weekly, Monday 05:43 UTC; manual | Formatting check and tests, Terraform 1.15 and 1.16; required check `Required (Terraform Test)`                                  |
+| [Terraform Plan](.github/workflows/terraform-plan.yaml)             | Pull request                                                   | Plan [`test.yaml`](test.yaml) against the test organization, `test-plan` environment; required check `Required (Terraform Plan)` |
+| [Terraform Apply (test)](.github/workflows/test.yaml)               | Push to `main` that changes its inputs; manual                 | Apply `test.yaml` to the test organization, `test` environment                                                                   |
+| [Semantic Release](.github/workflows/semantic-release.yaml)         | Push to `main`                                                 | Version, changelog and GitHub release via the shared semantic-release action                                                     |
 
 ## Contributing
 
