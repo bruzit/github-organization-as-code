@@ -42,8 +42,8 @@ run "minimal" {
   }
 
   assert {
-    condition     = github_repository.this.squash_merge_commit_title == "COMMIT_OR_PR_TITLE" && github_repository.this.squash_merge_commit_message == "COMMIT_MESSAGES"
-    error_message = "Squash merge commit must take its title and message from the commits."
+    condition     = github_repository.this.squash_merge_commit_title == "PR_TITLE" && github_repository.this.squash_merge_commit_message == "BLANK"
+    error_message = "Squash merge commit must take its title from the pull request and have no body."
   }
 
   assert {
@@ -551,7 +551,7 @@ run "template" {
     repository = {
       name       = "foo"
       visibility = "public"
-      template   = { owner = "bruzit", repository = "template" }
+      template   = { owner = "example-org", repository = "example-repo" }
     }
   }
 
@@ -561,7 +561,7 @@ run "template" {
   }
 
   assert {
-    condition     = github_repository.this.template[0].owner == "bruzit" && github_repository.this.template[0].repository == "template"
+    condition     = github_repository.this.template[0].owner == "example-org" && github_repository.this.template[0].repository == "example-repo"
     error_message = "Unexpected template."
   }
 
@@ -578,7 +578,7 @@ run "template_include_all_branches" {
     repository = {
       name       = "foo"
       visibility = "public"
-      template   = { owner = "bruzit", repository = "template", include_all_branches = true }
+      template   = { owner = "example-org", repository = "example-repo", include_all_branches = true }
     }
   }
 
@@ -595,7 +595,7 @@ run "template_owner_empty" {
     repository = {
       name       = "foo"
       visibility = "public"
-      template   = { owner = "", repository = "template" }
+      template   = { owner = "", repository = "example-repo" }
     }
   }
 
@@ -609,7 +609,7 @@ run "template_repository_empty" {
     repository = {
       name       = "foo"
       visibility = "public"
-      template   = { owner = "bruzit", repository = " " }
+      template   = { owner = "example-org", repository = " " }
     }
   }
 
