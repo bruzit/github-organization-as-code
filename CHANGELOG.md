@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.36.0](https://github.com/bruzit/github-organization-as-code/compare/v0.35.0...v0.36.0) (2026-12-30)
+
+### Features
+
+* prefill squash merges with the pull request title and no body ([a8e3b9d](https://github.com/bruzit/github-organization-as-code/commit/a8e3b9d0e31e394b6fec5fb217aa59bf4dc39478))
+
 ## [0.35.0](https://github.com/bruzit/github-organization-as-code/compare/v0.34.1...v0.35.0) (2026-12-18)
 
 ### Features
