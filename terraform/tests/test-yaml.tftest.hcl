@@ -79,7 +79,7 @@ run "test_yaml" {
   }
 
   assert {
-    condition     = alltrue([for m in module.repository : keys(m.rulesets) == ["default-branch", "release-tags"] && [for a in m.rulesets["default-branch"].bypass_actors : a.actor_id] == [3144447] && m.rulesets["release-tags"].target == "tag" && length(m.rulesets["release-tags"].bypass_actors) == 0])
-    error_message = "Expected the default-branch ruleset with the semantic-release App bypass and the release-tags ruleset without bypass in every repository."
+    condition     = alltrue([for m in module.repository : keys(m.rulesets) == ["default-branch", "major-tags", "release-tags"] && [for a in m.rulesets["default-branch"].bypass_actors : a.actor_id] == [3144447] && m.rulesets["release-tags"].target == "tag" && length(m.rulesets["release-tags"].bypass_actors) == 0 && m.rulesets["major-tags"].conditions[0].ref_name[0].include == tolist(["refs/tags/v[0-9]*"]) && [for a in m.rulesets["major-tags"].bypass_actors : a.actor_id] == [3144447]])
+    error_message = "Expected the default-branch ruleset with the semantic-release App bypass, the major-tags ruleset with the same bypass and the release-tags ruleset without bypass in every repository."
   }
 }

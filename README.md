@@ -204,11 +204,15 @@ organization: # OPTIONAL
         - APP_PEM_FILE
   rulesets: # OPTIONAL, DEFAULT none; added to every repository
     default-branch:
-      target: branch # OPTIONAL, DEFAULT branch; branch or tag
+      target: branch # OPTIONAL, DEFAULT branch; branch, tag or major-tag
       bypass_apps: # OPTIONAL, DEFAULT none
         - 123456
     release-tags:
       target: tag
+    major-tags:
+      target: major-tag
+      bypass_apps: # REQUIRED for major-tag
+        - 123456
 repositories:
   - name: repo-slug
   # Metadata
@@ -278,7 +282,9 @@ Private repositories differ: `deployment_branches` and `reviewers` are ignored, 
 
 A `branch` ruleset (default `target`) protects the repository's default branch: changes only through a pull request (no approval required, so a single maintainer can merge their own), no force pushes, no deletion, linear history, [Conventional Commits 1.0.0 specification](https://www.conventionalcommits.org/en/v1.0.0/) messages with a lowercase subject, and the repository's `required_checks` passing on the latest code.
 
-A `tag` ruleset protects release tags `vX.Y.Z` (`refs/tags/v*.*.*`): no update, no deletion; creation stays allowed, e.g. for semantic-release. Major tags `vN` do not match, so a release App can still move them.
+A `tag` ruleset protects release tags `vX.Y.Z` (`refs/tags/v*.*.*`): no update, no deletion; creation stays allowed, e.g. for semantic-release.
+
+A `major-tag` ruleset protects the moving major tags `vN` (`refs/tags/v[0-9]*` without `refs/tags/v*.*`): only its `bypass_apps`, at least one, can update or delete them; creation stays allowed. It never matches `vX.Y.Z`, so its bypass does not weaken a `tag` ruleset.
 
 On the GitHub Free plan, rulesets are available in public repositories only.
 

@@ -22,6 +22,10 @@ organization:
         - 3144447 # bruzit-github-contents
     release-tags:
       target: tag
+    major-tags:
+      target: major-tag
+      bypass_apps:
+        - 3144447 # bruzit-github-contents
 repositories:
   - name: .github
     visibility: public
