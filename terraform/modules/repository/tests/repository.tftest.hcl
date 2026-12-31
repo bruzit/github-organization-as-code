@@ -731,6 +731,91 @@ run "ruleset_tag" {
   }
 }
 
+run "ruleset_major_tag" {
+  command = plan
+
+  variables {
+    repository = {
+      name            = "foo"
+      visibility      = "public"
+      rulesets        = { release-tags = { target = "tag" }, major-tags = { target = "major-tag", bypass_apps = [42] } }
+      required_checks = ["Required (MegaLinter)"]
+    }
+  }
+
+  assert {
+    condition     = github_repository_ruleset.this["major-tags"].target == "tag" && github_repository_ruleset.this["major-tags"].enforcement == "active"
+    error_message = "Expected an active tag ruleset."
+  }
+
+  assert {
+    condition     = github_repository_ruleset.this["major-tags"].conditions[0].ref_name[0].include == tolist(["refs/tags/v[0-9]*"]) && github_repository_ruleset.this["major-tags"].conditions[0].ref_name[0].exclude == tolist(["refs/tags/v*.*"])
+    error_message = "Expected major tags vN without versions vX.Y.Z."
+  }
+
+  assert {
+    condition     = github_repository_ruleset.this["major-tags"].rules[0].update && github_repository_ruleset.this["major-tags"].rules[0].deletion && github_repository_ruleset.this["major-tags"].rules[0].creation != true
+    error_message = "Expected update and deletion blocked, creation allowed."
+  }
+
+  assert {
+    condition     = !github_repository_ruleset.this["major-tags"].rules[0].non_fast_forward && !github_repository_ruleset.this["major-tags"].rules[0].required_linear_history && length(github_repository_ruleset.this["major-tags"].rules[0].commit_message_pattern) == 0 && length(github_repository_ruleset.this["major-tags"].rules[0].pull_request) == 0 && length(github_repository_ruleset.this["major-tags"].rules[0].required_status_checks) == 0
+    error_message = "Expected no branch rules."
+  }
+
+  assert {
+    condition     = [for a in github_repository_ruleset.this["major-tags"].bypass_actors : a.actor_id] == [42] && alltrue([for a in github_repository_ruleset.this["major-tags"].bypass_actors : a.actor_type == "Integration" && a.bypass_mode == "always"])
+    error_message = "Expected only the listed App to bypass."
+  }
+
+  assert {
+    condition     = github_repository_ruleset.this["release-tags"].conditions[0].ref_name[0].include == tolist(["refs/tags/v*.*.*"]) && length(github_repository_ruleset.this["release-tags"].bypass_actors) == 0
+    error_message = "The major-tag bypass must not reach the release tags ruleset."
+  }
+}
+
+run "ruleset_major_tag_bypass_apps_absent" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "public"
+      rulesets   = { major-tags = { target = "major-tag" } }
+    }
+  }
+
+  expect_failures = [var.repository]
+}
+
+run "ruleset_major_tag_bypass_apps_empty" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "public"
+      rulesets   = { major-tags = { target = "major-tag", bypass_apps = [] } }
+    }
+  }
+
+  expect_failures = [var.repository]
+}
+
+run "ruleset_major_tag_bypass_apps_invalid" {
+  command = plan
+
+  variables {
+    repository = {
+      name       = "foo"
+      visibility = "public"
+      rulesets   = { major-tags = { target = "major-tag", bypass_apps = [0] } }
+    }
+  }
+
+  expect_failures = [var.repository]
+}
+
 run "ruleset_target_invalid" {
   command = plan
 

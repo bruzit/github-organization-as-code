@@ -91,13 +91,13 @@ resource "github_repository_ruleset" "this" {
 
   repository  = github_repository.this.name
   name        = each.key
-  target      = each.value.target
+  target      = each.value.target == "branch" ? "branch" : "tag"
   enforcement = "active"
 
   conditions {
     ref_name {
-      include = [each.value.target == "tag" ? "refs/tags/v*.*.*" : "~DEFAULT_BRANCH"]
-      exclude = []
+      include = [{ branch = "~DEFAULT_BRANCH", tag = "refs/tags/v*.*.*", major-tag = "refs/tags/v[0-9]*" }[each.value.target]]
+      exclude = each.value.target == "major-tag" ? ["refs/tags/v*.*"] : []
     }
   }
 
@@ -113,7 +113,7 @@ resource "github_repository_ruleset" "this" {
 
   rules {
     deletion                = true
-    update                  = each.value.target == "tag"
+    update                  = each.value.target != "branch"
     non_fast_forward        = each.value.target == "branch"
     required_linear_history = each.value.target == "branch"
 

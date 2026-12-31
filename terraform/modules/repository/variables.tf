@@ -61,8 +61,12 @@ variable "repository" {
     error_message = "Repository ${try(coalesce(var.repository.name), "")}: ruleset bypass_apps must be distinct GitHub App IDs (positive integers)."
   }
   validation {
-    condition     = try(alltrue([for r in values(var.repository.rulesets) : contains(["branch", "tag"], r.target)]), false)
-    error_message = "Repository ${try(coalesce(var.repository.name), "")}: ruleset target must be branch or tag."
+    condition     = try(alltrue([for r in values(var.repository.rulesets) : contains(["branch", "tag", "major-tag"], r.target)]), false)
+    error_message = "Repository ${try(coalesce(var.repository.name), "")}: ruleset target must be branch, tag or major-tag."
+  }
+  validation {
+    condition     = try(alltrue([for r in values(var.repository.rulesets) : r.target != "major-tag" || length(r.bypass_apps) > 0]), false)
+    error_message = "Repository ${try(coalesce(var.repository.name), "")}: a major-tag ruleset needs bypass_apps, otherwise nothing can move the major tags."
   }
   validation {
     condition     = try(alltrue([for c in var.repository.required_checks : trimspace(c) != ""]) && length(distinct(var.repository.required_checks)) == length(var.repository.required_checks), false)
