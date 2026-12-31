@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.37.0](https://github.com/bruzit/github-organization-as-code/compare/v0.36.0...v0.37.0) (2026-12-31)
+
+### Features
+
+* protect major tags with a ruleset ([56eb97b](https://github.com/bruzit/github-organization-as-code/commit/56eb97bac3fa71f8b554d3496c6cef4e216eed61))
+
 ## [0.36.0](https://github.com/bruzit/github-organization-as-code/compare/v0.35.0...v0.36.0) (2026-12-30)
 
 ### Features
