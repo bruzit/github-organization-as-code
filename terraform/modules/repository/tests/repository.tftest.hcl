@@ -504,6 +504,11 @@ run "visibility_private" {
   }
 
   assert {
+    condition     = !github_repository.this.allow_auto_merge
+    error_message = "Private repository must not allow auto-merge."
+  }
+
+  assert {
     condition     = length(github_repository.this.security_and_analysis) == 0
     error_message = "Private repository must not manage security_and_analysis."
   }

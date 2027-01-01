@@ -8,7 +8,7 @@ resource "github_repository" "this" {
 
   # Properties
   archive_on_destroy          = true
-  allow_auto_merge            = true
+  allow_auto_merge            = var.repository.visibility == "public" # GitHub Free ignores it on private repositories.
   allow_merge_commit          = false
   allow_rebase_merge          = true
   allow_squash_merge          = true
