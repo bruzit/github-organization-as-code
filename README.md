@@ -31,6 +31,7 @@ Maturity: `v0`, best-effort support.
   - [Environments](#environments)
   - [Rulesets](#rulesets)
   - [Removal Safety](#removal-safety)
+  - [Repository Rename](#repository-rename)
   - [Branch Cleanup](#branch-cleanup)
   - [Merge Methods](#merge-methods)
   - [Issues](#issues)
@@ -264,7 +265,7 @@ Require two-factor authentication by hand in _Organization_ / Settings / Authent
 
 `variables` maps variable names to values, managed by Terraform: it reverts a value changed by hand on the next apply.
 
-`secrets` lists secret names only; values never come from the YAML. Terraform creates each secret with the placeholder value `set-by-hand` and never updates it, so set the real value by hand, before any job uses the environment:
+`secrets` lists secret names only; values never come from the YAML. Terraform creates each secret with the placeholder value `set-by-hand` and resets it only on a [rename](#repository-rename), so set the real value by hand, before any job uses the environment:
 
 ```shell
 gh secret set NAME --env ENVIRONMENT --repo OWNER/REPOSITORY
@@ -298,13 +299,22 @@ Rulesets need the App's repository Administration permission, see [GitHub App](#
 
 Removing a repository from the YAML archives it instead of deleting it (`archive_on_destroy = true`).
 
+### Repository Rename
+
+The state addresses a repository by its name, so a name changed only in the YAML archives the repository and creates an empty one. Let no apply run before step 3, and have the values of the secrets listed in the YAML at hand: that apply overwrites them with the placeholder.
+
+1. Rename the repository on GitHub: `gh repo rename bar -R example/foo`. The provider then updates its environments and rulesets in place.
+2. Move the state, see [Local Usage](#local-usage): `TF_MODE=apply direnv exec . terraform -chdir=terraform state mv 'module.repository["foo"]' 'module.repository["bar"]'`.
+3. Change the name in the YAML, check that the plan creates, replaces or destroys no repository, environment, secret or ruleset (it does replace the Dependabot alerts setting), then apply.
+4. Set those secrets again.
+
 ### Branch Cleanup
 
 Every repository gets `delete_branch_on_merge = true`, so GitHub deletes a pull request's head branch once it's merged. Restore a deleted branch from its pull request.
 
 ### Merge Methods
 
-Every repository allows rebase and squash merges only; merge commits are off. A squash merge commit takes its title and message from the commits, not the pull request: a single-commit pull request squashes into its commit subject, so it passes the [Rulesets](#rulesets) commit message pattern. A multi-commit pull request squash defaults to the pull request title; edit it or rebase instead.
+Every repository allows rebase and squash merges only; merge commits are off. A squash merge commit takes its title from the pull request and has no body; edit the title to pass the [Rulesets](#rulesets) commit message pattern, or rebase instead.
 
 ### Issues
 
