@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.1](https://github.com/bruzit/github-organization-as-code/compare/v0.37.0...v0.37.1) (2027-01-01)
+
+### Bug Fixes
+
+* allow auto-merge only on public repositories ([85e60e4](https://github.com/bruzit/github-organization-as-code/commit/85e60e413e97c2e11e7f0ddc3c559ca03926e0af))
+* keep the reporting object id on a repository rename ([cfe933d](https://github.com/bruzit/github-organization-as-code/commit/cfe933d8ebefbe337bfbb16076fc17dfc3cb5728))
+
 ## [0.37.0](https://github.com/bruzit/github-organization-as-code/compare/v0.36.0...v0.37.0) (2026-12-31)
 
 ### Features
