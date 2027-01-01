@@ -67,6 +67,11 @@ resource "restapi_object" "private_vulnerability_reporting" {
   object_id     = github_repository.this.name
   create_method = "PUT"
   data          = jsonencode({ enabled = true })
+
+  # The provider plans the old ID on a rename, so a new object_id fails the apply.
+  lifecycle {
+    ignore_changes = [object_id]
+  }
 }
 
 # github_repository.default_branch is deprecated.
