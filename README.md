@@ -59,7 +59,7 @@ Maturity: `v0`, best-effort support.
 
 ## Requirements
 
-- Platform: GitHub Actions, GitHub organization; on the GitHub Free plan, rulesets and secret scanning work in public repositories only; private vulnerability reporting is for public repositories only.
+- Platform: GitHub Actions, GitHub organization; on the GitHub Free plan, rulesets, secret scanning and auto-merge work in public repositories only; private vulnerability reporting is for public repositories only.
 - S3-compatible storage with conditional writes.
 - Local use: Terraform `~> 1.15`; direnv optional.
 
